@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Manifesto from '../components/Manifesto.astro';
+import FounderCard from '../components/FounderCard.astro';
+import LabCard from '../components/LabCard.astro';
+import Reveal from '../components/Reveal.astro';
+import Topo from '../components/Topo.astro';
+import site from '../data/site.json';
+import founders from '../data/founders.json';
+import labs from '../data/labs.json';
+
+const [emailUser, emailDomain] = site.email.split('@');
+---
+
+<BaseLayout>
+  <Hero />
+
+  <section class="thesis" aria-labelledby="thesis-title">
+    <div class="container">
+      <h2 id="thesis-title" class="visually-hidden">Thesis</h2>
+      {site.thesis.map((line, i) => <p class="thesis__line" data-reveal style={`--reveal-delay: ${i * 200}ms`}>{line}</p>)}
+    </div>
+  </section>
+
+  <Topo variant="strip" class="separator" />
+
+  <Section id="manifesto" number="01" title="Manifesto">
+    <Manifesto />
+  </Section>
+
+  <Section id="founders" number="02" title="Founders">
+    <Reveal>
+      <p class="statement">{site.founders.claim}</p>
+      <p class="statement dim">{site.founders.subclaim}</p>
+    </Reveal>
+    <ul class="founders" aria-label="The five founders">
+      {founders.map((founder, i) => <FounderCard founder={founder} order={i} />)}
+    </ul>
+  </Section>
+
+  <Section id="labs" number="03" title="Labs">
+    <ul class="labs">
+      {labs.map((lab, i) => <LabCard lab={lab} order={i} />)}
+    </ul>
+  </Section>
+
+  <Section id="contact" number="04" title="Contact">
+    <Reveal>
+      <p class="statement measure">{site.contact.invite}</p>
+    </Reveal>
+    <Reveal delay={150}>
+    <p class="contact__email">
+      <a class="email-link" data-user={emailUser} data-domain={emailDomain}>{emailUser} [at] {emailDomain}</a><span class="contact__arrow" aria-hidden="true"> →</span>
+    </p>
+    </Reveal>
+  </Section>
+</BaseLayout>
+
+<script>
+  // Assemble the address on the client: a minimal guard against scrapers.
+  // Without JS the visitor sees "user [at] domain".
+  document.querySelectorAll<HTMLAnchorElement>('a.email-link').forEach((a) => {
+    const address = `${a.dataset.user}@${a.dataset.domain}`;
+    a.href = `mailto:${address}`;
+    // On narrow screens the address may only break after the @.
+    a.replaceChildren(`${a.dataset.user}@`, document.createElement('wbr'), `${a.dataset.domain}`);
+  });
+</script>
+
+<style>
+  .thesis {
+    padding-block: var(--space-2xl) 0;
+  }
+
+  .thesis__line {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    max-width: 20ch;
+  }
+
+  .thesis__line + .thesis__line {
+    color: var(--text-dim);
+  }
+
+  /* A quiet band of contours where the page turns to the manifesto. */
+  :global(.separator) {
+    height: clamp(56px, 7vw, 96px);
+    margin-top: var(--space-2xl);
+    opacity: 0.7;
+  }
+
+  .statement {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .founders {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-xl);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-s);
+  }
+
+  /* Two columns on small screens: the fifth card takes the whole row. */
+  @media (max-width: 767px) {
+    .founders > :global(:last-child:nth-child(odd)) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .founders {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .founders {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .labs {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-s);
+  }
+
+  @media (min-width: 768px) {
+    .labs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .contact__email {
+    margin-top: var(--space-l);
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 0.95rem + 2.2vw, 3rem);
+    line-height: 1.2;
+  }
+
+  .email-link {
+    color: var(--flame-core);
+    text-decoration-color: var(--flame-edge);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    transition: text-decoration-color 200ms var(--ease-soft);
+  }
+
+  .email-link[href]:hover {
+    text-decoration-color: var(--flame-mid);
+  }
+
+  .contact__arrow {
+    color: var(--flame-mid);
+  }
+
+  /* No arrow while the address is not a link (JS off). */
+  .email-link:not([href]) + .contact__arrow {
+    display: none;
+  }
+</style>

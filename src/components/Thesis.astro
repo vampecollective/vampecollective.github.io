@@ -1,0 +1,62 @@
+---
+/**
+ * One numbered thesis of the manifesto. The key sentence (`emphasis`, a
+ * substring of `text`) is set in <strong>.
+ */
+import { splitEmphasis, typeset } from '../lib/emphasis';
+
+interface Props {
+  number: number;
+  text: string;
+  emphasis: string;
+}
+
+const { number, text, emphasis } = Astro.props;
+const parts = splitEmphasis(typeset(text), typeset(emphasis));
+const label = String(number).padStart(2, '0');
+---
+
+<li class="thesis" data-reveal>
+  <span class="thesis__number mono" aria-hidden="true">{label}</span>
+  <p class="thesis__text">{parts.before}<strong>{parts.emphasis}</strong>{parts.after}</p>
+</li>
+
+<style>
+  .thesis {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2xs);
+  }
+
+  @media (min-width: 768px) {
+    .thesis {
+      grid-template-columns: 6rem minmax(0, 1fr);
+      gap: var(--space-m);
+      align-items: baseline;
+    }
+
+    .thesis__number {
+      font-size: var(--step-3);
+    }
+  }
+
+  .thesis__number {
+    font-size: var(--step-2);
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--flame-mid);
+  }
+
+  .thesis__text {
+    max-width: 36em;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    /* A step below --text, so the key sentence stands out. Contrast ≈ 10:1. */
+    color: color-mix(in srgb, var(--text) 72%, var(--text-dim));
+  }
+
+  .thesis__text strong {
+    font-weight: var(--weight-manifesto);
+    color: var(--flame-core);
+  }
+</style>

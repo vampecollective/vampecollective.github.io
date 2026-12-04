@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found — Vampe Collective" description="This page does not exist." noindex>
+  <section class="not-found container" aria-labelledby="nf-title">
+    <p class="mono dim">Error 404</p>
+    <h1 id="nf-title">Page not found.</h1>
+    <p><a href="/">Back to the home page</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 80svh;
+    display: grid;
+    align-content: center;
+    gap: var(--space-m);
+    padding-top: var(--header-h);
+  }
+
+  h1 {
+    font-size: var(--step-4);
+  }
+</style>

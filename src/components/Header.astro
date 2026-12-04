@@ -1,0 +1,190 @@
+---
+import { resolveNav } from '../lib/nav';
+import site from '../data/site.json';
+
+const items = resolveNav(Astro.url.pathname);
+const home = Astro.url.pathname === '/' ? '#top' : '/';
+---
+
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a class="wordmark" href={home} aria-label={`${site.name}, home`}>{site.name}</a>
+
+    <button
+      class="menu-toggle mono"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+    >
+      Menu
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        {
+          items.map((item, i) => (
+            <li>
+              {i > 0 && <span class="site-nav__sep" aria-hidden="true">/</span>}
+              <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+
+  if (toggle && nav) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Close' : 'Menu';
+      nav.classList.toggle('is-open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // Close after choosing a section, or with Escape.
+    nav.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-header:has(.site-nav.is-open) {
+    background: var(--bg);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    /* Row of 44px tap targets centred in the header height. */
+    padding-block: calc((var(--header-h) - var(--tap)) / 2);
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-wordmark);
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+  }
+
+  .site-nav li {
+    display: flex;
+    align-items: center;
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding-inline: 0.15rem;
+    font-size: 0.9375rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 200ms var(--ease-soft);
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current='page'] {
+    color: var(--text);
+  }
+
+  .site-nav__sep {
+    color: var(--line);
+    padding-inline: 0.6rem;
+    font-size: 0.9375rem;
+  }
+
+  .menu-toggle {
+    display: none;
+    min-height: var(--tap);
+    min-width: var(--tap);
+    padding-inline: var(--space-xs);
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    cursor: pointer;
+  }
+
+  /* Mobile: compact menu, only when JS is available. Without JS the nav stays inline. */
+  @media (max-width: 767px) {
+    :global(.js) .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    :global(.js) .site-nav {
+      display: none;
+      width: 100%;
+      padding-block: var(--space-2xs) var(--space-m);
+    }
+
+    :global(.js) .site-nav.is-open {
+      display: block;
+    }
+
+    :global(.js) .site-nav ul {
+      flex-direction: column;
+    }
+
+    :global(.js) .site-nav__sep {
+      display: none;
+    }
+
+    :global(.js) .site-nav a {
+      font-size: var(--step-1);
+      color: var(--text);
+      width: 100%;
+    }
+
+    /* Without JS the nav wraps under the wordmark, without separators. */
+    .site-nav {
+      width: 100%;
+    }
+
+    .site-nav ul {
+      column-gap: var(--space-m);
+    }
+
+    .site-nav__sep {
+      display: none;
+    }
+  }
+</style>

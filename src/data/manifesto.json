@@ -1,0 +1,63 @@
+{
+  "title": "The Vampe Collective Manifesto",
+  "preambleLabel": "Preamble",
+  "preamble": [
+    "We had stayed up all night, the five of us, around a kitchen table in Bergamo, under the cold blue light of a screen, arguing about watts, heartbeats and the shape of a climb. On the table: maps of the valleys, heart-rate files, cold coffee, a broken chain. Outside, Città Alta slept inside its Venetian walls like a relic under glass. And we felt alone, and proud — alone like the last stokers of a furnace everyone else had let go out.",
+    "Then, before dawn, we went down to the bikes. Five front lights came on in the dark — five small flames — and we threw ourselves at the first hairpins of Selvino with the hunger of people who have finally understood something."
+  ],
+  "theses": [
+    {
+      "text": "We declare that the amateur rider has been left behind. Professionals have laboratories, coaches, models. Amateurs have habit, hearsay and the advice of a friend who once finished a granfondo. We are here to close that gap.",
+      "emphasis": "We are here to close that gap."
+    },
+    {
+      "text": "We want to sing the burning lung, the clenched jaw, the last kilometre of the Colle del Gallo ridden at the very edge of what the body can give — and then measured, down to the watt.",
+      "emphasis": "and then measured, down to the watt."
+    },
+    {
+      "text": "We affirm that the frontier has moved. Science itself is being rebuilt by machines that learn, in laboratories that no longer wait for discovery but manufacture it. We refuse to watch this from the roadside: what those laboratories are doing for science, we will do for the amateur rider.",
+      "emphasis": "what those laboratories are doing for science, we will do for the amateur rider."
+    },
+    {
+      "text": "A power file is more beautiful than a trophy. A trophy remembers. A file teaches.",
+      "emphasis": "A file teaches."
+    },
+    {
+      "text": "We will put sensors, data and artificial intelligence at the service of the legs that suffer — never in their place. The machine calculates. The rider burns.",
+      "emphasis": "The machine calculates. The rider burns."
+    },
+    {
+      "text": "We will train the way a laboratory works: hypothesis, test, data, revision. Every ride is an experiment. Every failure is a result.",
+      "emphasis": "Every failure is a result."
+    },
+    {
+      "text": "We reject the words “we’ve always done it this way”. They are the slowest gear in the world.",
+      "emphasis": "They are the slowest gear in the world."
+    },
+    {
+      "text": "Amateur means one who loves. And a love that does not try to grow is only a habit. We want to tear the amateur out of the comfortable average.",
+      "emphasis": "We want to tear the amateur out of the comfortable average."
+    },
+    {
+      "text": "Our laboratory has no walls. It is the Val Brembana and the Val Seriana, the hairpins of Selvino, the long road up to Passo San Marco, the rain on the Presolana. The valleys are our test bench.",
+      "emphasis": "The valleys are our test bench."
+    },
+    {
+      "text": "We will publish everything: what works, what fails, what we do not yet understand. A frontier kept secret is only a private garden.",
+      "emphasis": "A frontier kept secret is only a private garden."
+    },
+    {
+      "text": "We are five. We are at day zero. Almost nothing you see here exists yet — and that is exactly why it burns.",
+      "emphasis": "and that is exactly why it burns."
+    }
+  ],
+  "closing": {
+    "text": "From the walls of Città Alta, five lights against the dark of the plain, we send our challenge up the valleys to every rider who still believes the limit is fixed. Come and ride with us — or watch us pass.",
+    "emphasis": "Come and ride with us — or watch us pass."
+  },
+  "signature": "Bergamo, 2026 — The five founders of Vampe Collective",
+  "status": {
+    "label": "Status — day zero.",
+    "text": "Five founders. Two labs in development. No results yet, and we will not pretend otherwise. Everything we learn will be written down and shared here."
+  }
+}

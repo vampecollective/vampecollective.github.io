@@ -1,0 +1,70 @@
+/*
+ * Design tokens. One theme (dark), one accent (the blue-violet scale of the flame).
+ *
+ * Contrast on --bg / --bg-raised (WCAG 2.x):
+ *   --text       16.3 / 15.6
+ *   --text-dim    6.0 /  5.7
+ *   --flame-core 17.9 / 17.1
+ *   --flame-mid   7.0 /  6.7
+ *   --flame-edge  3.0 /  2.9  → graphics only, never text
+ */
+:root {
+  color-scheme: dark;
+
+  /* Palette — accents sampled from the logo's halo (hue ≈ 235°) */
+  --bg: #07070a;
+  --bg-raised: #0e0e14;
+  --line: #22222e;
+  --text: #e8e6f2;
+  --text-dim: #8c89a3;
+  --flame-core: #f2f1ff;
+  --flame-mid: #8b8cff;
+  --flame-edge: #4a4ed8;
+  --glow: rgba(110, 112, 255, 0.18);
+
+  /* Type families (self-hosted, see components/Fonts.astro) */
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk Variable', var(--font-sans);
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Weights: 400 and 500 site-wide; 700 is reserved for the manifesto */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-manifesto: 700;
+
+  /* Fluid type scale (mobile 360px → desktop 1440px) */
+  --step--1: clamp(0.75rem, 0.73rem + 0.09vw, 0.8125rem); /* mono labels, 12–13px */
+  --step-0: clamp(1.0625rem, 1.03rem + 0.19vw, 1.1875rem); /* body, 17–19px */
+  --step-1: clamp(1.25rem, 1.17rem + 0.37vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.33rem + 0.74vw, 2rem);
+  --step-3: clamp(2rem, 1.67rem + 1.48vw, 3rem);
+  --step-4: clamp(2.5rem, 1.83rem + 2.96vw, 4.5rem);
+  --step-hero: clamp(2.75rem, 1.4rem + 6vw, 6.75rem);
+
+  --leading: 1.6;
+  --leading-tight: 1.1;
+  --tracking-mono: 0.14em;
+  --tracking-wordmark: 0.22em;
+
+  /* Space */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: clamp(3rem, 2rem + 4vw, 5rem);
+  --space-2xl: clamp(5rem, 3rem + 8vw, 10rem);
+
+  /* Layout */
+  --measure: 60ch;
+  --container: 72rem;
+  --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+  --header-h: 4rem;
+  --tap: 44px;
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-reveal: 600ms;
+  --reveal-shift: 10px;
+}

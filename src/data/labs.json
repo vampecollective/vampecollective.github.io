@@ -1,0 +1,14 @@
+[
+  {
+    "index": "01",
+    "title": "Training & Physiology",
+    "intent": "How the amateur body adapts, and how to train it with intent.",
+    "status": "Coming soon"
+  },
+  {
+    "index": "02",
+    "title": "Data & Performance",
+    "intent": "What the numbers from our rides can tell us, and what they cannot.",
+    "status": "Coming soon"
+  }
+]

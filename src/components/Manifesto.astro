@@ -1,0 +1,166 @@
+---
+/**
+ * The manifesto: title, preamble, numbered theses, closing, signature and
+ * the status note. All text comes from src/data/manifesto.json.
+ * Reusable as a standalone page: pass headingLevel={1}.
+ */
+import Thesis from './Thesis.astro';
+import { splitEmphasis, typeset } from '../lib/emphasis';
+import manifesto from '../data/manifesto.json';
+
+interface Props {
+  headingLevel?: 1 | 2 | 3;
+}
+
+const { headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h1' | 'h2' | 'h3';
+
+// Closing: the only place where the type is allowed to break.
+// The last word of the key sentence is set larger.
+const closing = splitEmphasis(typeset(manifesto.closing.text), typeset(manifesto.closing.emphasis));
+const lastSpace = closing.emphasis.lastIndexOf(' ');
+const closingHead = closing.emphasis.slice(0, lastSpace + 1);
+const closingLast = closing.emphasis.slice(lastSpace + 1);
+---
+
+<article class="manifesto">
+  <div class="manifesto__glow" aria-hidden="true"></div>
+
+  <Heading class="manifesto__title" data-reveal>{manifesto.title}</Heading>
+
+  <div class="manifesto__preamble" data-reveal>
+    <p class="manifesto__label mono">{manifesto.preambleLabel}</p>
+    {manifesto.preamble.map((paragraph) => <p>{typeset(paragraph)}</p>)}
+  </div>
+
+  <ol class="manifesto__theses">
+    {
+      manifesto.theses.map((thesis, i) => (
+        <Thesis number={i + 1} text={thesis.text} emphasis={thesis.emphasis} />
+      ))
+    }
+  </ol>
+
+  <div class="manifesto__closing">
+    <p class="manifesto__closing-lead" data-reveal>{closing.before.trim()}</p>
+    <p class="manifesto__closing-call" data-reveal style="--reveal-delay: 150ms"><strong>{closingHead}<span class="manifesto__closing-last">{closingLast}</span></strong></p>
+  </div>
+
+  <p class="manifesto__signature mono" data-reveal>{manifesto.signature}</p>
+
+  <aside class="manifesto__status" aria-label="Project status" data-reveal>
+    <p class="manifesto__status-label">{manifesto.status.label}</p>
+    <p class="manifesto__status-text">{manifesto.status.text}</p>
+  </aside>
+</article>
+
+<style>
+  .manifesto {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* The page "lights up" here: a slow, wide glow behind the closing. */
+  .manifesto__glow {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    bottom: 4%;
+    width: min(160vw, 110rem);
+    height: 70rem;
+    translate: -50% 0;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    filter: blur(30px);
+    pointer-events: none;
+  }
+
+  .manifesto__title {
+    max-width: 14ch;
+    font-size: var(--step-4);
+    font-weight: var(--weight-medium);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--flame-core);
+  }
+
+  .manifesto__preamble {
+    max-width: var(--measure);
+    margin-top: var(--space-xl);
+    color: var(--text-dim);
+  }
+
+  .manifesto__preamble p + p {
+    margin-top: var(--space-s);
+  }
+
+  .manifesto__label {
+    margin-bottom: var(--space-s);
+  }
+
+  .manifesto__theses {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-2xl);
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  .manifesto__closing {
+    margin-top: var(--space-2xl);
+  }
+
+  .manifesto__closing-lead {
+    max-width: 34ch;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .manifesto__closing-call {
+    margin-top: var(--space-l);
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .manifesto__closing-call strong {
+    font-weight: var(--weight-manifesto);
+    color: var(--flame-core);
+  }
+
+  .manifesto__closing-last {
+    display: inline-block;
+    font-size: 1.75em;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+
+  .manifesto__signature {
+    margin-top: var(--space-xl);
+    color: var(--text-dim);
+  }
+
+  /* Back to the cold voice of the lab: a short note in a thin border. */
+  .manifesto__status {
+    max-width: var(--measure);
+    margin-top: var(--space-2xl);
+    padding: var(--space-m);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--bg-raised);
+  }
+
+  .manifesto__status-label {
+    font-weight: var(--weight-medium);
+    color: var(--text);
+  }
+
+  .manifesto__status-text {
+    margin-top: var(--space-2xs);
+    color: var(--text-dim);
+  }
+</style>

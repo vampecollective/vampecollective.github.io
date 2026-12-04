@@ -1,1 +1,16 @@
+# Internal documents (never publish)
 SPECS.md
+.forbidden-terms
+
+# Build output and caches
+dist/
+.astro/
+node_modules/
+
+# Logs
+npm-debug.log*
+
+# Environment and local-only files
+.env
+.env.*
+.DS_Store

@@ -1,0 +1,71 @@
+---
+/**
+ * Minimal founder card: index, initials, role, optional line.
+ * A null field shows a status tag instead of text. `name` and `photo`
+ * are reserved for later (photo: violet duotone) and not rendered yet.
+ */
+import StatusTag from './StatusTag.astro';
+
+export interface Founder {
+  index: string;
+  initials: string;
+  role: string | null;
+  line: string | null;
+  name?: string | null;
+  photo?: string | null;
+}
+
+interface Props {
+  /** Position in the grid, used to stagger the fade-in. */
+  order?: number;
+  founder: Founder;
+}
+
+const { founder, order = 0 } = Astro.props;
+---
+
+<li class="founder" data-reveal style={`--reveal-delay: ${order * 80}ms`}>
+  <span class="founder__index mono">{founder.index}</span>
+  <h3 class="founder__initials">{founder.initials}</h3>
+  <div class="founder__meta">
+    {founder.role ? <p class="founder__role">{founder.role}</p> : <StatusTag label="Role TBA" />}
+    {founder.line && <p class="founder__line">{founder.line}</p>}
+  </div>
+</li>
+
+<style>
+  .founder {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space-m);
+    min-height: 13rem;
+    padding: var(--space-m);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--bg-raised);
+  }
+
+  .founder__index {
+    color: var(--text-dim);
+  }
+
+  .founder__initials {
+    align-self: end;
+    font-family: var(--font-mono);
+    font-size: var(--step-3);
+    font-weight: var(--weight-regular);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .founder__role {
+    font-weight: var(--weight-medium);
+  }
+
+  .founder__line {
+    margin-top: var(--space-3xs);
+    font-size: 0.9375rem;
+    color: var(--text-dim);
+  }
+</style>

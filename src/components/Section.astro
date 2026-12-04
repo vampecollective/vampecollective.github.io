@@ -1,0 +1,54 @@
+---
+/**
+ * Numbered section: "01  Manifesto" label row, then the content slot.
+ */
+interface Props {
+  id: string;
+  number: string;
+  title: string;
+  class?: string;
+}
+
+const { id, number, title, class: className } = Astro.props;
+const headingId = `${id}-title`;
+---
+
+<section id={id} class:list={['section', className]} aria-labelledby={headingId}>
+  <div class="container">
+    <header class="section__head" data-reveal>
+      <span class="section__number mono" aria-hidden="true">{number}</span>
+      <h2 id={headingId} class="section__title mono">{title}</h2>
+    </header>
+    <div class="section__body">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  }
+
+  .section__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-m);
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--line);
+    margin-bottom: var(--space-xl);
+  }
+
+  .section__number {
+    color: var(--flame-mid);
+  }
+
+  .section__title {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-mono);
+    line-height: var(--leading);
+    color: var(--text-dim);
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+/**
+ * One research area of the Labs: number, title, intent and status.
+ * No results and no figures until there are real ones.
+ */
+import StatusTag from './StatusTag.astro';
+
+export interface Lab {
+  index: string;
+  title: string;
+  intent: string;
+  status: string;
+}
+
+interface Props {
+  /** Position in the grid, used to stagger the fade-in. */
+  order?: number;
+  lab: Lab;
+}
+
+const { lab, order = 0 } = Astro.props;
+---
+
+<li class="lab" data-reveal style={`--reveal-delay: ${order * 80}ms`}>
+  <div class="lab__head">
+    <span class="lab__index mono">{lab.index}</span>
+    <StatusTag label={lab.status} />
+  </div>
+  <h3 class="lab__title">{lab.title}</h3>
+  <p class="lab__intent">{lab.intent}</p>
+</li>
+
+<style>
+  .lab {
+    display: grid;
+    align-content: start;
+    gap: var(--space-s);
+    padding: var(--space-m);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--bg-raised);
+  }
+
+  @media (min-width: 768px) {
+    .lab {
+      padding: var(--space-l);
+      min-height: 18rem;
+    }
+  }
+
+  .lab__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-bottom: var(--space-l);
+  }
+
+  .lab__index {
+    color: var(--flame-mid);
+  }
+
+  .lab__title {
+    font-size: var(--step-2);
+  }
+
+  .lab__intent {
+    max-width: 36ch;
+    color: var(--text-dim);
+  }
+</style>

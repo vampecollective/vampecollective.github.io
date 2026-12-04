@@ -1,0 +1,214 @@
+---
+/**
+ * Journal: index (/journal/) and one page per post (/journal/<id>/).
+ * A single route so that, with FEATURES.journal = false, getStaticPaths()
+ * returns [] and the build contains no /journal page at all.
+ */
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FEATURES } from '../../config';
+import { formatDate, getPublishedPosts, postUrl, type Post } from '../../lib/journal';
+import site from '../../data/site.json';
+
+export const getStaticPaths = (async () => {
+  if (!FEATURES.journal) return [];
+  const posts = await getPublishedPosts();
+  return [
+    { params: { path: undefined }, props: { kind: 'index' as const, posts } },
+    ...posts.map((post) => ({
+      params: { path: post.id },
+      props: { kind: 'post' as const, post },
+    })),
+  ];
+}) satisfies GetStaticPaths;
+
+type Props =
+  | { kind: 'index'; posts: Post[] }
+  | { kind: 'post'; post: Post };
+
+const props = Astro.props as Props;
+const { Content } = props.kind === 'post' ? await render(props.post) : { Content: null };
+---
+
+{
+  props.kind === 'index' ? (
+    <BaseLayout title={`${site.journal.title} — ${site.name}`} description={site.journal.description}>
+      <div class="journal container">
+        <header class="journal__head">
+          <p class="mono dim">{site.name}</p>
+          <h1 class="journal__title">{site.journal.title}</h1>
+          <p class="journal__intro dim">{site.journal.description}</p>
+        </header>
+
+        <ol class="journal__list">
+          {props.posts.map((post) => (
+            <li class="journal__item" data-reveal>
+              <time class="mono dim" datetime={post.data.date.toISOString()}>
+                {formatDate(post.data.date)}
+              </time>
+              <h2 class="journal__item-title">
+                <a href={postUrl(post)}>{post.data.title}</a>
+              </h2>
+              <p class="dim">{post.data.summary}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </BaseLayout>
+  ) : (
+    <BaseLayout
+      title={`${props.post.data.title} — ${site.name}`}
+      description={props.post.data.summary}
+      type="article"
+    >
+      <article class="post container">
+        <header class="post__head">
+          <p class="mono dim">
+            <a href="/journal/">{site.journal.title}</a>
+            <span aria-hidden="true"> / </span>
+            <time datetime={props.post.data.date.toISOString()}>{formatDate(props.post.data.date)}</time>
+          </p>
+          <h1 class="post__title">{props.post.data.title}</h1>
+          <p class="post__summary">{props.post.data.summary}</p>
+          {props.post.data.tags.length > 0 && (
+            <ul class="post__tags" aria-label="Tags">
+              {props.post.data.tags.map((tag) => (
+                <li class="mono dim">{tag}</li>
+              ))}
+            </ul>
+          )}
+        </header>
+        <div class="prose">{Content && <Content />}</div>
+      </article>
+    </BaseLayout>
+  )
+}
+
+<style>
+  .journal,
+  .post {
+    padding-top: calc(var(--header-h) + var(--space-2xl));
+    padding-bottom: var(--space-2xl);
+  }
+
+  .journal__title,
+  .post__title {
+    margin-top: var(--space-s);
+    font-size: var(--step-4);
+    max-width: 18ch;
+  }
+
+  .journal__intro,
+  .post__summary {
+    margin-top: var(--space-m);
+    max-width: var(--measure);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .post__summary {
+    color: var(--text-dim);
+  }
+
+  .journal__list {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-xl);
+    border-top: 1px solid var(--line);
+  }
+
+  .journal__item {
+    display: grid;
+    gap: var(--space-2xs);
+    padding-block: var(--space-l);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .journal__item-title {
+    font-size: var(--step-2);
+  }
+
+  .journal__item-title a {
+    text-decoration: none;
+  }
+
+  .journal__item-title a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--flame-mid);
+  }
+
+  .post__head a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+  }
+
+  .post__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-m);
+  }
+
+  .prose {
+    max-width: var(--measure);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--line);
+  }
+
+  .prose :global(* + *) {
+    margin-top: var(--space-s);
+  }
+
+  .prose :global(h2) {
+    margin-top: var(--space-xl);
+    font-size: var(--step-2);
+  }
+
+  .prose :global(h3) {
+    margin-top: var(--space-l);
+    font-size: var(--step-1);
+  }
+
+  .prose :global(a) {
+    color: var(--flame-core);
+    text-decoration-color: var(--flame-mid);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.25em;
+  }
+
+  .prose :global(blockquote) {
+    padding-left: var(--space-m);
+    border-left: 1px solid var(--flame-edge);
+    color: var(--text-dim);
+  }
+
+  .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  .prose :global(pre) {
+    padding: var(--space-m);
+    overflow-x: auto;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+  }
+
+  .prose :global(img) {
+    height: auto;
+  }
+
+  .prose :global(hr) {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin-block: var(--space-xl);
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+/**
+ * Wrapper for the scroll fade-in. Renders `as` (default div) with
+ * [data-reveal]; `delay` (ms) staggers items that enter together.
+ * For list items, put data-reveal directly on the <li> instead.
+ */
+interface Props {
+  as?: 'div' | 'p' | 'header' | 'li';
+  delay?: number;
+  class?: string;
+}
+
+const { as: Tag = 'div', delay = 0, class: className } = Astro.props;
+const style = delay ? `--reveal-delay: ${delay}ms` : undefined;
+---
+
+<Tag class={className} data-reveal style={style}><slot /></Tag>

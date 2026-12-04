@@ -1,0 +1,75 @@
+---
+import Topo from './Topo.astro';
+import { resolveNav } from '../lib/nav';
+import site from '../data/site.json';
+
+type Social = { label: string; url: string };
+
+const items = resolveNav(Astro.url.pathname);
+const social = site.social as Social[];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <Topo variant="strip" class="site-footer__topo" />
+  <div class="container site-footer__inner">
+    <nav aria-label="Footer">
+      <ul class="site-footer__nav">
+        {items.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    {
+      social.length > 0 && (
+        <ul class="site-footer__social" aria-label="Social">
+          {social.map((s) => (
+            <li>
+              <a href={s.url} rel="me noopener">{s.label}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <p class="site-footer__legal mono dim">{site.name}, {year}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-bottom: var(--space-l);
+  }
+
+  .site-footer :global(.site-footer__topo) {
+    height: clamp(72px, 10vw, 140px);
+    margin-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  .site-footer__nav,
+  .site-footer__social {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-m);
+  }
+
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    color: var(--text-dim);
+    text-decoration: none;
+  }
+
+  .site-footer a:hover {
+    color: var(--text);
+  }
+</style>

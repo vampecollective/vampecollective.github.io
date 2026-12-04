@@ -1,0 +1,29 @@
+{
+  "name": "Vampe Collective",
+  "location": "Bergamo, Italy",
+  "email": "vampecollective@gmail.com",
+  "social": [],
+  "hero": {
+    "claim": "We are building the frontier of amateur cycling.",
+    "status": [
+      "Day zero",
+      "Five founders",
+      "Bergamo, Italy"
+    ]
+  },
+  "thesis": [
+    "Amateur cycling is largely a craft.",
+    "We think it can become a discipline."
+  ],
+  "founders": {
+    "claim": "Five founders.",
+    "subclaim": "Four from Bergamo. One shared obsession."
+  },
+  "contact": {
+    "invite": "If you want to ride with us, build with us or just talk, write to us."
+  },
+  "journal": {
+    "title": "Journal",
+    "description": "Notes from Vampe Collective: what we try, what we measure, what we learn."
+  }
+}
